@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Venda de Site Profissional | Aumente suas Vendas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    <!-- Chosen Palette: Warm Neutrals -->
+    <!-- Application Structure Plan: A estrutura segue um funil de vendas narrativo (AIDA). Começa com um "Hero Section" para capturar a atenção com a proposta de valor principal. Em seguida, uma seção "Problema" detalha as dores de depender apenas de redes sociais. A seção "Solução" apresenta o site como o ativo digital ideal, com abas interativas para explorar os benefícios (Leads, Credibilidade, Alcance). A seção "Recursos" destaca a qualidade técnica. Uma seção de "Visualização de Impacto" com um gráfico interativo comprova o ROI, tornando o benefício tangível. Finalmente, uma seção de "Contato/CTA" clara e direta incentiva a ação. Esta estrutura foi escolhida para construir valor progressivamente, educar o cliente e justificar o investimento, transformando um anúncio estático em uma experiência de venda persuasiva e fácil de navegar. -->
+    <!-- Visualization & Content Choices: Hero Section (Informar): Título grande e CTA para impacto inicial. Seção Problema (Organizar): Cards com ícones para explicar os riscos da dependência de redes sociais. Seção Solução (Organizar/Informar): Abas interativas (HTML/JS) para detalhar os três principais benefícios, mantendo a interface limpa e focada no usuário. Seção Recursos (Informar): Layout em grade com ícones para apresentar os diferenciais técnicos. Seção de Impacto (Comparar/Mudar): Gráfico de barras (Chart.js/Canvas) para comparar o crescimento de leads com e sem site, com um botão para projetar o crescimento, justificando o investimento de forma visual e interativa. Seção Contato (Ação): Botão "Copiar Email" (JS) para facilitar o contato imediato. As escolhas visam a clareza, interatividade e persuasão, apoiando a estrutura de funil de vendas. -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+        }
+        .chart-container {
+            position: relative; 
+            width: 100%; 
+            max-width: 700px; 
+            margin-left: auto; 
+            margin-right: auto; 
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) { 
+            .chart-container { 
+                height: 400px; 
+            } 
+        }
+        .tab-button.active {
+            border-color: #A16207; /* dark yellow */
+            background-color: #FEFCE8; /* light yellow */
+            color: #A16207;
+        }
+    </style>
+</head>
+<body class="bg-stone-50 text-stone-800">
+
+    <main class="container mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Hero Section -->
+        <section id="home" class="text-center py-20 sm:py-32">
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-stone-900 leading-tight">
+                Alavanque suas Vendas e
+                <span class="text-yellow-700">Autoridade Digital</span>
+            </h1>
+            <p class="mt-6 max-w-2xl mx-auto text-lg sm:text-xl text-stone-600">
+                Cansado de depender só das redes sociais? Invista em um ativo digital que trabalha para você 24/7, gerando resultados consistentes.
+            </p>
+            <div class="mt-10">
+                <a href="#contact" class="bg-yellow-700 text-white font-bold py-3 px-8 rounded-lg shadow-lg hover:bg-yellow-800 transition-transform transform hover:scale-105">
+                    Quero Saber Mais
+                </a>
+            </div>
+        </section>
+
+        <!-- The Problem Section -->
+        <section id="problem" class="py-16 sm:py-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-stone-900">A Armadilha das Redes Sociais</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-stone-600">
+                    Depender apenas de uma plataforma significa construir seu negócio em um terreno alugado. Você fica vulnerável e perde oportunidades.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-8 rounded-xl shadow-md border border-stone-200 text-center">
+                    <div class="text-4xl mb-4">🔄</div>
+                    <h3 class="text-xl font-bold mb-2">Algoritmos Inconstantes</h3>
+                    <p class="text-stone-600">Seu alcance pode diminuir drasticamente da noite para o dia, sem aviso prévio, impactando diretamente suas vendas.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md border border-stone-200 text-center">
+                    <div class="text-4xl mb-4">🔗</div>
+                    <h3 class="text-xl font-bold mb-2">Falta de Propriedade</h3>
+                    <p class="text-stone-600">Você não é dono do seu perfil. Uma mudança nas regras ou um bloqueio inesperado pode apagar anos de trabalho.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md border border-stone-200 text-center">
+                    <div class="text-4xl mb-4">🎯</div>
+                    <h3 class="text-xl font-bold mb-2">Concorrência e Distração</h3>
+                    <p class="text-stone-600">Seu cliente está a um clique de distância de um concorrente ou de um vídeo de entretenimento. É difícil reter a atenção.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- The Solution Section -->
+        <section id="solution" class="py-16 sm:py-24 bg-yellow-50 rounded-2xl">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-stone-900">A Solução: Seu Ativo Digital Definitivo</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-stone-600">
+                    Um site profissional é o seu centro de operações digital. Um espaço 100% seu para construir uma marca sólida e duradoura.
+                </p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="flex justify-center border-b border-stone-300 mb-8 space-x-2 sm:space-x-4" id="tabs-container">
+                    <button data-tab="leads" class="tab-button active text-sm sm:text-base font-semibold py-3 px-6 border-b-2 transition-colors duration-300">Gerar Leads</button>
+                    <button data-tab="credibility" class="tab-button text-sm sm:text-base font-semibold py-3 px-6 border-b-2 border-transparent transition-colors duration-300">Aumentar Credibilidade</button>
+                    <button data-tab="reach" class="tab-button text-sm sm:text-base font-semibold py-3 px-6 border-b-2 border-transparent transition-colors duration-300">Expandir Alcance</button>
+                </div>
+
+                <div id="tab-content" class="px-4">
+                    <div data-content="leads" class="tab-pane active">
+                        <div class="flex flex-col md:flex-row items-center gap-8">
+                            <div class="text-6xl">📥</div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-3">Gere Leads Qualificados no Piloto Automático</h3>
+                                <p class="text-stone-600">Com formulários estratégicos e páginas de captura, seu site se torna uma máquina de geração de contatos, nutrindo seu funil de vendas mesmo enquanto você dorme.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-content="credibility" class="tab-pane hidden">
+                        <div class="flex flex-col md:flex-row items-center gap-8">
+                            <div class="text-6xl">🏆</div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-3">Construa Confiança e Autoridade</h3>
+                                <p class="text-stone-600">Um design profissional, depoimentos de clientes e um portfólio bem apresentado mostram que sua empresa é séria e confiável, diferenciando você da concorrência.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div data-content="reach" class="tab-pane hidden">
+                         <div class="flex flex-col md:flex-row items-center gap-8">
+                            <div class="text-6xl">📈</div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-3">Seja Encontrado por Quem Realmente Procura</h3>
+                                <p class="text-stone-600">Através da otimização para o Google (SEO), seu site atrai clientes que já estão buscando ativamente pelas soluções que você oferece, resultando em vendas mais fáceis.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Features Section -->
+        <section id="features" class="py-16 sm:py-24">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold text-stone-900">Desenvolvido para Alta Performance</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-stone-600">
+                    Não é apenas um site bonito. É uma ferramenta de negócio robusta, construída sobre uma base técnica sólida.
+                </p>
+            </div>
+            <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8 text-center">
+                <div class="bg-white p-8 rounded-xl shadow-md border border-stone-200">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold mb-2">Código Limpo e Rápido</h3>
+                    <p class="text-stone-600">Um site veloz melhora a experiência do usuário e seu ranking no Google, resultando em mais visitantes e clientes.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md border border-stone-200">
+                    <div class="text-4xl mb-4">🔗</div>
+                    <h3 class="text-xl font-bold mb-2">Integração Inteligente</h3>
+                    <p class="text-stone-600">Conectado às suas ferramentas de e-mail marketing e redes sociais para automatizar processos e centralizar sua comunicação.</p>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-md border border-stone-200">
+                    <div class="text-4xl mb-4">🏗️</div>
+                    <h3 class="text-xl font-bold mb-2">Estrutura Escalável</h3>
+                    <p class="text-stone-600">Pronto para crescer com seu negócio. Adicione um blog, uma loja virtual ou novas funcionalidades sem dificuldades no futuro.</p>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Impact Visualization Section -->
+        <section id="impact" class="py-16 sm:py-24 bg-stone-100 rounded-2xl">
+            <div class="text-center mb-12 px-4">
+                <h2 class="text-3xl font-bold text-stone-900">Visualize o Impacto no seu Negócio</h2>
+                <p class="mt-4 max-w-3xl mx-auto text-stone-600">
+                    Veja uma projeção conservadora do crescimento na geração de leads ao investir em um site profissional.
+                </p>
+            </div>
+            <div class="chart-container">
+                <canvas id="impactChart"></canvas>
+            </div>
+             <div class="mt-8 text-center">
+                <button id="updateChartBtn" class="bg-yellow-700 text-white font-semibold py-2 px-6 rounded-lg shadow-md hover:bg-yellow-800 transition">Ver Projeção de 6 Meses</button>
+            </div>
+        </section>
+
+        <!-- Contact/CTA Section -->
+        <section id="contact" class="py-20 sm:py-32 text-center">
+            <h2 class="text-3xl sm:text-4xl font-bold text-stone-900">Pronto para dar o próximo passo?</h2>
+            <p class="mt-4 max-w-2xl mx-auto text-lg text-stone-600">
+                Vamos conversar sobre como um site profissional pode transformar seus resultados. Sem compromisso.
+            </p>
+            <div class="mt-10">
+                <div class="inline-flex items-center bg-white p-3 pr-6 rounded-lg shadow-lg border border-stone-200">
+                    <span id="email" class="text-stone-700 font-semibold mr-4">mhd38143@gmail.com</span>
+                    <button id="copy-email-btn" class="bg-stone-200 text-stone-700 font-semibold py-2 px-4 rounded-md hover:bg-stone-300 transition">
+                        Copiar
+                    </button>
+                </div>
+                <p id="copy-feedback" class="mt-4 text-green-600 font-medium opacity-0 transition-opacity duration-300">Email copiado para a área de transferência!</p>
+            </div>
+        </section>
+
+    </main>
+    
+    <footer class="text-center py-8 border-t border-stone-200">
+        <p class="text-stone-500">&copy; 2025 | Desenvolvido para Acelerar seu Negócio Digital.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tab functionality
+            const tabsContainer = document.getElementById('tabs-container');
+            const tabContent = document.getElementById('tab-content');
+            
+            tabsContainer.addEventListener('click', function(e) {
+                if (e.target.classList.contains('tab-button')) {
+                    const tabName = e.target.dataset.tab;
+
+                    tabsContainer.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    tabContent.querySelectorAll('.tab-pane').forEach(pane => {
+                        if (pane.dataset.content === tabName) {
+                            pane.classList.remove('hidden');
+                            pane.classList.add('active');
+                        } else {
+                            pane.classList.add('hidden');
+                            pane.classList.remove('active');
+                        }
+                    });
+                }
+            });
+
+            // Chart.js functionality
+            const ctx = document.getElementById('impactChart').getContext('2d');
+            const initialData = {
+                labels: ['Mês 1', 'Mês 2', 'Mês 3'],
+                datasets: [{
+                    label: 'Leads (com Site)',
+                    data: [15, 25, 40],
+                    backgroundColor: 'rgba(161, 98, 7, 0.7)',
+                    borderColor: 'rgba(161, 98, 7, 1)',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                }, {
+                    label: 'Leads (sem Site)',
+                    data: [5, 7, 6],
+                    backgroundColor: 'rgba(203, 213, 225, 0.7)',
+                    borderColor: 'rgba(203, 213, 225, 1)',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                }]
+            };
+            const projectionData = {
+                labels: ['Mês 1', 'Mês 2', 'Mês 3', 'Mês 4', 'Mês 5', 'Mês 6'],
+                datasets: [{
+                    label: 'Leads (com Site)',
+                    data: [15, 25, 40, 65, 90, 120],
+                    backgroundColor: 'rgba(161, 98, 7, 0.7)',
+                    borderColor: 'rgba(161, 98, 7, 1)',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                }, {
+                    label: 'Leads (sem Site)',
+                    data: [5, 7, 6, 8, 7, 9],
+                    backgroundColor: 'rgba(203, 213, 225, 0.7)',
+                    borderColor: 'rgba(203, 213, 225, 1)',
+                    borderWidth: 1,
+                    borderRadius: 5,
+                }]
+            };
+
+            const chartConfig = {
+                type: 'bar',
+                data: JSON.parse(JSON.stringify(initialData)),
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: {
+                                display: true,
+                                text: 'Número de Leads Gerados'
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return `${context.dataset.label}: ${context.raw} leads`;
+                                }
+                            }
+                        }
+                    }
+                }
+            };
+
+            let impactChart = new Chart(ctx, chartConfig);
+            let isProjection = false;
+
+            document.getElementById('updateChartBtn').addEventListener('click', () => {
+                isProjection = !isProjection;
+                if (isProjection) {
+                    impactChart.data = JSON.parse(JSON.stringify(projectionData));
+                    document.getElementById('updateChartBtn').textContent = 'Ver Projeção Inicial';
+                } else {
+                    impactChart.data = JSON.parse(JSON.stringify(initialData));
+                     document.getElementById('updateChartBtn').textContent = 'Ver Projeção de 6 Meses';
+                }
+                impactChart.update();
+            });
+
+            // Copy to clipboard functionality
+            const copyBtn = document.getElementById('copy-email-btn');
+            const emailSpan = document.getElementById('email');
+            const feedbackP = document.getElementById('copy-feedback');
+
+            copyBtn.addEventListener('click', () => {
+                const emailText = emailSpan.textContent;
+                navigator.clipboard.writeText(emailText).then(() => {
+                    feedbackP.style.opacity = '1';
+                    setTimeout(() => {
+                        feedbackP.style.opacity = '0';
+                    }, 2000);
+                }).catch(err => {
+                    console.error('Falha ao copiar email: ', err);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
